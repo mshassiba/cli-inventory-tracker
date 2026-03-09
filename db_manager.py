@@ -1,5 +1,4 @@
 import psycopg2
-import sys
 import os
 from dotenv import load_dotenv
 
@@ -21,10 +20,17 @@ class DBManager:
             )
             return conn
         except Exception as e:
-            print(f"Connection Failed !! Error: {e}")
-            sys.exit(1)
+            raise RuntimeError(f"Connection Failed !! Error: {e}")
+
+    def cursor(self):
+        return self._connection.cursor(
+            cursor_factory=psycopg2.extras.NamedTupleCursor
+        )
+
+    def commit(self):
+        self._connection.commit()
         
-    def __del__(self):
+    def close(self):
         if self._connection:
             self._connection.close()
             print("Database connection has been closed")
