@@ -8,20 +8,19 @@ class InventoryManager:
         self.__db = self.__load_db()
 
     def add_product(self, name, quantity):
-        if any(p.name == name for p in self.__db):
+        if name in self.__db:
             print('product already exists')
             return
-        self.__db.append(Product(name, quantity))
+        self.__db[name] = Product(name, quantity)
         self.__save_db()
         print('product added successfully')
         
 
     def update_quantity(self, name, quantity):
         found = False
-        for product in self.__db:
-            if product.name == name:
-                product.quantity = quantity
-                found = True
+        if name in self.__db:
+            self.__db[name].quantity = quantity
+            found = True
 
         if not found:
             print("no product has been found")
@@ -32,16 +31,16 @@ class InventoryManager:
 
     def list_products(self):
         output = ""
-        for p in self.__db:
+        for p in self.__db.values():
             output += f"{p.name}: {p.quantity}\n"
         print("\n" + output if output else "\nNo Available Products\n")
     
     def delete_all_products(self):
-        self.__db = []
+        self.__db = {}
         self.__save_db()
 
     def __load_db(self):
-        db = []
+        db = {}
         if not os.path.exists(FILE):
             return db
         with open(FILE, 'r') as f:
@@ -50,10 +49,10 @@ class InventoryManager:
                     # line format
                     # name:quantity
                     name, quantity = line.strip().split(':')
-                    db.append(Product(name, quantity))
+                    db[name] = Product(name, int(quantity))
         return db
 
     def __save_db(self):
         with open(FILE, 'w') as f:
-            for p in self.__db:
+            for p in self.__db.values():
                 f.write(f"{p.name}:{p.quantity}\n")
