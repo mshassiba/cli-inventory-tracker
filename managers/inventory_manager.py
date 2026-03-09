@@ -1,5 +1,4 @@
-from db_manager import DBManager
-from product_manager import ProductManager
+from managers.product_manager import ProductManager
 
 class InventoryManager:
     def __init__(self, db_manager):

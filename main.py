@@ -1,5 +1,5 @@
-from inventory_manager import InventoryManager
-from db_manager import DBManager
+from managers.inventory_manager import InventoryManager
+from managers.db_manager import DBManager
 
 def main_menu():
     print("""
