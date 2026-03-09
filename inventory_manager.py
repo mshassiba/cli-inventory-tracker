@@ -1,7 +1,8 @@
 import os
 from product import Product
+import json
 
-FILE = 'database.txt'
+FILE = 'database.json'
 
 class InventoryManager:
     def __init__(self):
@@ -43,16 +44,15 @@ class InventoryManager:
         db = {}
         if not os.path.exists(FILE):
             return db
-        with open(FILE, 'r') as f:
-            for line in f:
-                if line.strip():
-                    # line format
-                    # name:quantity
-                    name, quantity = line.strip().split(':')
-                    db[name] = Product(name, int(quantity))
+        with open(FILE, 'r') as json_file:
+            loaded_data = json.load(json_file)
+            for item in loaded_data:                
+                db[item.get("name")] = Product(item.get("name"), int(item.get("quantity")))
         return db
 
     def __save_db(self):
-        with open(FILE, 'w') as f:
-            for p in self.__db.values():
-                f.write(f"{p.name}:{p.quantity}\n")
+        with open(FILE, 'w') as json_file:
+            data = [
+                { "name": p.name, "quantity": p.quantity } for p in self.__db.values()
+            ]
+            json.dump(data, json_file, indent=4)
