@@ -1,6 +1,7 @@
 import os
 from product import Product
 import json
+import re
 
 FILE = 'database.json'
 
@@ -36,6 +37,28 @@ class InventoryManager:
             output += f"{p.name}: {p.quantity}\n"
         print("\n" + output if output else "\nNo Available Products\n")
     
+    def search_product(self, pattern):
+        matching_product_names = [
+            name for name in self.__db.keys() if re.search(pattern, name)
+        ]
+        
+        if len(matching_product_names) == 0:
+            print('No matching product names')
+            return
+        
+        output = "Matched Products Keys:\n"
+        for name in matching_product_names:
+            output += f"{name}\n"
+        print(output)
+        
+    def delete_product(self, name):
+        if name not in self.__db:
+            print('no matched product')
+            return
+        del self.__db[name]
+        self.__save_db()
+        print(f'Product "{name}" deleted successfully')
+
     def delete_all_products(self):
         self.__db = {}
         self.__save_db()
