@@ -13,7 +13,12 @@ press q to quit
 
 def get_product_info():
     name = str(input("enter product name: "))
-    quantity = int(input("enter product quantity: "))
+    while True:
+        try:
+            quantity = int(input("enter product quantity: "))
+            break
+        except:
+            print('quantity must be a number !!')
     return name, quantity
 
 def get_search_pattern():
