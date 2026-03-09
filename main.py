@@ -20,7 +20,7 @@ while True:
         case 'c':
             student_grade_manager.calculate_average()
         case 'd':
-            student_grade_manager.delete_database_txt()
+            student_grade_manager.delete_database()
         case 'q':
             exit()
         case _:
