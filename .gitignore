@@ -1,0 +1,27 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+env/
+.env/
+
+# IDE specific files
+.idea/
+.vscode/
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+*.egg-info/
+.installed.cfg
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store # macOS
+Thumbs.db # Windows
