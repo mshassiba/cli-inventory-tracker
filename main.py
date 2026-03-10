@@ -1,5 +1,6 @@
 from managers.inventory_manager import InventoryManager
 from managers.db_manager import DBManager
+from utils.logger import logger
 
 def main_menu():
     print("""
@@ -82,5 +83,6 @@ if __name__ == "__main__":
     try:
         cli()
     except Exception as e:
-        print(f"Error: {e}")
+        logger.error(f"Error: {e}")
+        print("Error has happened !! check logs !!")
         exit(1)
